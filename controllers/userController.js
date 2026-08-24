@@ -76,3 +76,31 @@ export const updatedUser = async (req, res) => {
         })
     }
 }
+
+export const deleteUser = async (req, res) => {
+    console.log("deleting a user");
+    try {
+        const { id } = req.params;
+
+        const deletedUser = await UserModel.findByIdAndDelete( id );
+        if(!deleteUser){
+            return res.status(404).json({
+                success: false,
+                message: "User not found, Please try again."
+            });
+
+            return res.status(200).json({
+                success: true,
+                message: "User deleted successfully.",
+                data: deleteUser
+            });
+        }
+    } catch (error) {
+         console.log("Error deleting a User", error);
+        return res.status(500).json({
+            success: false,
+            message: "Oops! something went wrong."
+        });
+    }
+
+}
