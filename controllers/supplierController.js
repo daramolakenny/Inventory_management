@@ -21,9 +21,9 @@ export const getSuppliers = async (req, res) => {
 
     // getSingleSupplier
 export const getSingleSupplier = async (req, res) => {
-    console.log("fetching single supplier");
     try {
         const { id } = req.params;
+
         const singleSupplier = await SupplierModel.findById(id);
         if(!singleSupplier){
             return res.status(404).json({
@@ -66,11 +66,12 @@ export const createSuppliers = async (req, res) => {
 };
 
     // updateSuppliers  
-export const updateSuppliers = async (req, res) => {
+export const updatedSuppliers = async (req, res) => {
     try {
         const { id } = req.params;
+        const {companyName, email, phone, address} = req.body;
 
-        const updatedSupplier = SupplierModel(
+        const updatedSupplier = await SupplierModel.findByIdAndUpdate(
             id,
             req.body,
             {new : true }
@@ -83,24 +84,25 @@ export const updateSuppliers = async (req, res) => {
     } catch (error) {
         console.log("Error updating the supplier data: ->", error);
         return res.status(500).json({
-            success: true,
+            success: false,
             message: "Oops! something went wrong, please try again."
         });
     }
 };
     
     // deleteSuppliers
-export const deleteSuppliers = async (req, res) => {
+export const deletedSuppliers = async (req, res) => {
     try { 
         const { id } = req.params;
 
-        const deleteSupplier = await SupplierModel.deleteOne(id);
+        const deleteSupplier = await SupplierModel.deleteOne({_id: id});
         if(!deleteSupplier){
             return res.status(404).json({
                 success: false,
                 message: "Supplier not found."
             });
         }
+
         return res.status(200).json({
             success: true,
             message: "Supplier deleted successfully.",

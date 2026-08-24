@@ -6,6 +6,7 @@ import transactionRoutes from "./routes/transactionRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import supplierRoutes from "./routes/supplierRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import managerRoutes from "./routes/managerRoutes.js";
 
@@ -25,6 +26,8 @@ app.use(express.json());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/auth", adminRoutes);
+app.use("/api/auth", userRoutes);
+app.use("/api/auth", managerRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/suppliers", supplierRoutes);
 app.use("/api/transactions", transactionRoutes);

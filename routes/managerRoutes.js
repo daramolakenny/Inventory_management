@@ -5,7 +5,7 @@ import { Router } from "express";
 
 const route = Router();
 
-route.get("/welcome", authMiddleware, managerMiddleware, (req, res) => {
+route.get("/manager", authMiddleware, managerMiddleware, (req, res) => {
     res.json({
         message: "Welcome to Manager Page."
     })
