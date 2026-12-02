@@ -18,10 +18,6 @@ const app = express();
 
 const Port = process.env.PORT || 3000;
 
-app.get("/", (req, res) => {
-  res.send("Hello World");
-});
-
 app.use(cors({
   origin: [
     "http://localhost:5173",
@@ -31,7 +27,12 @@ app.use(cors({
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true
 }));
+app.options("*", cors());
 app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("Hello World");
+});
 
 app.use("/api/auth", authRoutes);
 app.use("/api/auth", adminRoutes);
