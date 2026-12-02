@@ -37,9 +37,8 @@ export const getProductById = async (req, res) => {
 
 export const createProduct = async (req, res) => {
     try {
-        const { name, sku, category, brand, barcode, purchase, sellingPrice, quantity, supplier, image} = req.body;
-
         const newProduct = new ProductsModel(req.body);
+
         await newProduct.save();
         return res.status(201).json({
             success: true,
@@ -109,6 +108,43 @@ export const deleteProduct = async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Oops! something went wrong, please try again."
+        });
+    }
+};
+
+export const getProductOverview = async (req, res) => {
+    try {
+        const totalProducts = await ProductsModel.countDocuments();
+
+        const inStockProducts = await ProductsModel.countDocuments({
+            quantity: { $gt: 0 }
+        });
+
+        const lowStockProducts = await ProductsModel.countDocuments({
+            quantity: { $gt: 0, $lte: 5 }
+        });
+
+        const stockLevel = totalProducts > 0
+            ? Math.round((inStockProducts / totalProducts) * 100)
+            : 0;
+
+        return res.status(200).json({
+            success: true,
+            message: "Inventory overview fetched successfully.",
+            data: {
+                totalProducts,
+                inStockProducts,
+                lowStockProducts,
+                stockLevel
+            }
+        });
+
+    } catch (error) {
+        console.log("Error fetching inventory overview:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch inventory overview."
         });
     }
 };

@@ -28,8 +28,7 @@ The backend handles data processing, business logic, authentication, and communi
 * **JWT** — Authentication and authorization
 * **dotenv** — Environment variable management
 * **CORS** — Cross-origin resource sharing
-
-> Update the technology list if your project uses different technologies.
+* **bcrypt** — Password hashing
 
 ## 📁 Project Structure
 
@@ -68,16 +67,11 @@ npm install
 ```
 
 ### 4. Configure environment variables
-
-Create a `.env` file in the root of the backend project:
-
 ```env
-PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
+PORT=3000
+MONGODB_URI=the_mongodb_connection_string
+JWT_SECRET=the_jwt_secret
 ```
-
-Replace the values with your actual configuration.
 
 ### 5. Start the development server
 
@@ -85,16 +79,10 @@ Replace the values with your actual configuration.
 npm run dev
 ```
 
-Or, if your project does not use a development script:
-
-```bash
-npm start
-```
-
-The API should be available at:
+The API will be available at:
 
 ```text
-http://localhost:5000
+http://localhost:3000
 ```
 
 ## 🔌 API

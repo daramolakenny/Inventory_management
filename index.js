@@ -1,5 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
+import cors from "cors";
 import { connectDB } from "./models/db.js";
 
 import transactionRoutes from "./routes/transactionRoutes.js";
@@ -21,7 +22,15 @@ app.get("/", (req, res) => {
   res.send("Hello World");
 });
 
-
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://inventory-management-client-jet.vercel.app"
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true
+}));
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
